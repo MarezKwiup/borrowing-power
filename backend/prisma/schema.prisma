@@ -1,0 +1,37 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url = env("DATABASE_URL")
+}
+
+model Lender {
+    id String @id @default(cuid())
+    name String @unique
+    interestRate Decimal @db.Decimal(5, 2)
+    assessmentBuffer Decimal @db.Decimal(5, 2)
+    rentalIncomeShare Decimal @db.Decimal(5, 2)
+    creditCardCommitment Decimal @db.Decimal(5, 2)
+    minLivingSingle Int
+    minLivingCouple Int
+    minLivingPerDependant Int
+    maxDti Decimal @db.Decimal(4, 2)
+    isActive Boolean @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("lenders")
+}
+
+model Scenario {
+    id String @id @default(cuid())
+    name String
+    inputs Json
+    results Json
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("scenarios")
+}
