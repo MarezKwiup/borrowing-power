@@ -1,7 +1,7 @@
-export type ApplicateType = 'SINGLE' | 'COUPLE';
+export type ApplicantType = 'SINGLE' | 'COUPLE';
 
 export interface ClientInputs {
-    applicantType: ApplicateType;
+    applicantType: ApplicantType;
     dependants: number;
     netMonthlyIncome: number;
     grossAnnualIncome: number;
