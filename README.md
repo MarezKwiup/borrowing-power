@@ -103,6 +103,7 @@ Run the tests with `cd backend && npm test`.
 - **Input limits.** No negative numbers, dependants 0–20, loan term 1–40 years, at most 2 decimal places, and a $100,000,000 upper bound to catch typos.
 - **Numbers must be sent as numbers.** The API rejects `"160000"` as a string instead of converting it, so `"abc"` can't silently become `NaN`.
 - **"Paid off the car loan"** means removing both the loan's monthly repayment and its balance. This is written into the AI's system prompt.
+- **Net vs gross income.** Net monthly income × 12 can't be more than gross annual income, since after-tax income can't exceed pre-tax income. Both the API and the form reject this.
 
 ## How I used AI tools
 

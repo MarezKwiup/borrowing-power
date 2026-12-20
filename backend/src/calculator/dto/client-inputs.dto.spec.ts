@@ -67,4 +67,14 @@ describe('ClientInputsDto', () => {
     const { creditCardLimits, ...rest } = valid;
     expect(await errorsFor(rest)).toContain('Credit card limits must be a number');
   });
+
+  it('rejects net income that is more than gross income', async () => {
+    expect(await errorsFor({ ...valid, netMonthlyIncome: 12_800_000 })).toContain(
+      'Net monthly income × 12 cannot be more than gross annual income',
+    );
+  });
+
+  it('accepts net income exactly equal to gross income', async () => {
+    expect(await errorsFor({ ...valid, netMonthlyIncome: 10000, grossAnnualIncome: 120000 })).toEqual([]);
+  });
 });

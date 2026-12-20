@@ -82,6 +82,10 @@ export function parseForm(values: FormValues): { inputs?: ClientInputs; errors: 
     numbers[field.key] = value;
   }
 
+  if (!errors.netMonthlyIncome && !errors.grossAnnualIncome && numbers.netMonthlyIncome * 12 > numbers.grossAnnualIncome) {
+    errors.netMonthlyIncome = 'Net income × 12 cannot be more than gross income';
+  }
+
   if (Object.keys(errors).length > 0) return { errors };
   return { inputs: { applicantType: values.applicantType, ...numbers }, errors };
 }
