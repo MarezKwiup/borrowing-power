@@ -5,6 +5,7 @@ import { api, ApiError } from '@/lib/api';
 import { fieldLabels } from '@/lib/form';
 import { formatMoney } from '@/lib/format';
 import type { CalculationResult, ChatMessage, ClientInputs, NumericField, ToolCall } from '@/lib/types';
+import Markdown, { type Components } from 'react-markdown';
 
 const SUGGESTIONS = [
   'Why can this client borrow more from one lender?',
@@ -144,17 +145,30 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 
   return (
     <div className="space-y-2">
-      <p
-        className={`max-w-[95%] rounded-2xl rounded-bl-sm px-3 py-2 text-sm whitespace-pre-wrap ${
-          message.isError ? 'border border-red-200 bg-red-50 text-red-700' : 'bg-slate-100 text-slate-800'
-        }`}
-      >
-        {message.content}
-      </p>
+      {message.isError ? (
+        <p className="max-w-[95%] rounded-2xl rounded-bl-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {message.content}
+        </p>
+      ) : (
+        <div className="max-w-[95%] space-y-2 rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-2 text-sm text-slate-800">
+          <Markdown components={markdownComponents}>{message.content}</Markdown>
+        </div>
+      )}
       {message.toolCalls?.map((call, index) => <ToolCallCard key={index} call={call} />)}
     </div>
   );
 }
+
+const markdownComponents: Components = {
+  p: ({ children }) => <p>{children}</p>,
+  strong: ({ children }) => <strong className="font-semibold text-slate-900">{children}</strong>,
+  ul: ({ children }) => <ul className="list-disc space-y-1 pl-5">{children}</ul>,
+  ol: ({ children }) => <ol className="list-decimal space-y-1 pl-5">{children}</ol>,
+  h1: ({ children }) => <p className="font-semibold">{children}</p>,
+  h2: ({ children }) => <p className="font-semibold">{children}</p>,
+  h3: ({ children }) => <p className="font-semibold">{children}</p>,
+  a: ({ children }) => <span>{children}</span>,
+};
 
 /** Shows the raw calculator output behind an answer, so brokers can check every number. */
 function ToolCallCard({ call }: { call: ToolCall }) {
