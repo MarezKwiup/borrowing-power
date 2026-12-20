@@ -4,7 +4,7 @@ A web app that shows how much a property investor can borrow from three lenders,
 
 - **Live app:** https://borrowing-power-seven.vercel.app
 - **API:** https://borrowing-power.onrender.com (try `/lenders`)
-- **Demo video:** _link to be added_
+- **Demo video:** https://drive.google.com/file/d/1hF94iTLWcP_ruNdPYEx1Ls_osUiUbEkZ/view?usp=sharing
 
 > The API runs on Render's free tier, which sleeps when idle. The first request after a while can take 30–60 seconds; the app shows a "waking up the server" message while it waits.
 
