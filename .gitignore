@@ -3,4 +3,4 @@ dist
 .env
 .env.local
 .next
-coverage
+coverage*.tsbuildinfo
